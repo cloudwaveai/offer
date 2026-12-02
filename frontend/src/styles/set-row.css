@@ -1,0 +1,399 @@
+/**
+ * 设置页各子面板共用的行式样式。
+ *
+ * 【为什么抽成全局 css 而不是每个子面板各写一份 scoped】
+ * 设置页拆成七个子面板后，「灰槽 + 一行行的标题/说明/右侧控件」这套
+ * 视觉在七个文件里各写一遍，改一处忘六处是必然的。
+ *
+ * 【为什么每条规则都嵌在 .set-pane 下面】
+ * 这个文件是全局引入的（main.js），而 .btn / .row / .grp 这些类名太通用 ——
+ * 不加祖先限定的话会命中全应用所有同名元素，把任务页、控台的按钮
+ * 一起改掉。子面板根节点一律带 class="set-pane"，样式就只落在设置页里。
+ *
+ * 【子面板自己的 scoped style 仍然能覆盖这里】
+ * scoped 样式带 data 属性，特异度比 `.set-pane .btn` 高一点点，
+ * 所以子面板要微调某一处直接在自己的 <style scoped> 里写就行。
+ */
+
+/* ---------- 分组槽 ---------- */
+
+/* 每个分组是一块灰槽，不是白卡。
+   页面底色是白的，「白卡 + 阴影」浮不起来（白底上的白卡只剩一圈阴影，
+   看着像脏了一块）。用 tokens 里定的 L2 分区槽：白面上放灰底容器，
+   靠明度差分界，不需要阴影也不需要描边。 */
+.set-pane .grp {
+  margin-bottom: var(--s-4);
+  background: var(--c-bg-panel);
+  border: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+/* 组标题不铺底色也不画线：槽本身已经是一个面，
+   头部再压一层底等于在一块槽里又分两个面，而它只是个标签。
+   靠字号小 + 字重重 + 字色浅 + 字距拉开来表达层级。 */
+.set-pane .grp h3 {
+  margin: 0;
+  padding: var(--s-4) var(--s-5) var(--s-2);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-text-tertiary);
+}
+
+/* 组标题右边的计数（「成员表 共 37 人」）。
+   不 uppercase 也不拉字距 —— 它跟着 h3 会继承那两条，
+   中文里 letter-spacing 会把「共 37 人」拉散，数字尤其明显。
+   字重回到 normal：标题重、计数轻，才读得出主从。 */
+.set-pane .grp h3 .grp-n {
+  margin-left: var(--s-2);
+  font-weight: var(--fw-normal);
+  letter-spacing: normal;
+  color: var(--c-text-tertiary);
+}
+
+/* ---------- 超管徽章 ---------- */
+
+/* 「超管」红标：挂在需要超级管理员权限的那一行标题旁边。
+   【只有超管看得见】由 components/set/SuTag.vue 自己判 isSuperAdmin —— 管理员
+   看不到这些标，他看到的就是一排普通设置项（点了会被后端 403 挡住，
+   界面上也已经 disabled）；超管扫一眼就知道哪几行只有自己能动。
+
+   为什么红：跟成员表里超管徽章（.utag.is-admin）同一个色系，
+   「红 = 超管」在这个应用里是一致的语义。但这里做描边不做实心渐变：
+   成员表那块红标的是「人」，一行只有一个；这里可能连着好几行都带标，
+   一列实心红会太吵，而且会跟右边的危险按钮（.btn.is-danger）抢眼。 */
+.set-pane .su {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--s-2);
+  padding: 0 var(--s-2);
+  border-radius: var(--r-full);
+  background: var(--c-danger-subtle);
+  box-shadow: inset 0 0 0 1px rgba(209, 36, 47, .32);
+  color: var(--c-danger);
+  font-size: var(--t-2xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.6;
+  white-space: nowrap;
+  /* 徽章不许被压缩：地方不够时该截标题，不是把「超管」两个字挤变形 */
+  flex: 0 0 auto;
+  /* .row-title 是 display:block，徽章按行内元素参与排版 ——
+     inline-flex 默认按基线对齐，中文字里会显得偏低，抬到中线 */
+  vertical-align: middle;
+}
+
+/* ---------- 面板容器 ---------- */
+
+/* 子面板根节点。不给 padding —— 内边距由里面的 .grp 各自负责，
+   面板本身只是个逻辑容器 */
+.set-pane { min-width: 0; }
+
+/* ---------- 设置行 ---------- */
+
+.set-pane .row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-5);
+  padding: var(--s-4) var(--s-5);
+}
+
+/* 槽内行间分隔线。这是全项目仅存的横向分隔线用途：
+   同一块槽里的多条设置项，每条都是「标题 + 一整段说明 + 右侧控件」，
+   不画线的话相邻两段说明文字会连成一片，读不出断句。
+
+   线色用白而不是 --c-border-subtle：槽底是 #f6f6f6，那个 #ebebeb
+   的灰线在上面几乎看不见，而且「灰底 + 灰线」是两种分界手段叠加。
+   比底色更亮的白线属于同一套明度逻辑，看得清也不显脏。
+
+   用 ::before 绝对定位画而不是 border-top：border 会跟 .row 自己的
+   左右 padding 打架（要缩进就得清 padding，清了行内容又不对齐了）。
+   缩进到跟文字左边缘齐平，不通栏 —— 通栏线会把槽切成两半。 */
+.set-pane .row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--s-5);
+  right: var(--s-5);
+  height: 1px;
+  background: var(--c-bg-canvas);
+}
+
+.set-pane .row-main { flex: 1 1 auto; min-width: 0; }
+
+.set-pane .row-title {
+  display: block;
+  font-size: var(--t-base);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-primary);
+  margin-bottom: var(--s-1);
+}
+
+/* 说明文字限宽 76 个字符。
+   长段落一行超过 80 字确实难读（读到行尾要横扫回来找下一行开头），
+   但 52ch 又太狠 —— 在宽窗口上文字只占槽宽一半，右边空一大片，
+   段落还被折成五六行，反而更难读。76ch 在 13px 下约 600px。 */
+.set-pane .row-desc {
+  margin: 0;
+  max-width: 76ch;
+  font-size: var(--t-sm);
+  line-height: 1.65;
+  color: var(--c-text-secondary);
+}
+/* 同一行里连着两段说明时，段间要有空隙，否则读成一段 */
+.set-pane .row-desc + .row-desc { margin-top: var(--s-2); }
+
+/* 报错信息。红字不加底色也不加图标：它挨在说明段下面，
+   给底色会变成一个红块，在一列灰字里太吵 */
+.set-pane .row-err {
+  margin-top: var(--s-2);
+  color: var(--c-danger);
+}
+
+/* 提示性文字（不是错误，是「注意这个」）。用警告色不用红：
+   红色会让人以为出故障了，而这类文字讲的是后果不是故障 */
+.set-pane .row-warn {
+  margin-top: var(--s-2);
+  color: var(--c-warning);
+}
+
+/* 只放一句话的收尾行（「上次检测 xx」+ 按钮）。
+   上下 padding 收紧：它不是一条设置项，是这一组的页脚。
+   【别拿它当普通配置行用】它会把 row-desc 压成 t-xs + 三级灰 */
+.set-pane .row-tail { padding-top: var(--s-3); padding-bottom: var(--s-3); }
+.set-pane .row-tail .row-desc { font-size: var(--t-xs); color: var(--c-text-tertiary); }
+
+/* 控件区固定宽度，让所有分组的控件左边缘对齐 */
+.set-pane .row-ctl {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 132px;
+  justify-content: flex-end;
+}
+/* 一行要放三个按钮时 132px 装不下 */
+.set-pane .row-ctl-wide { min-width: 190px; }
+/* 控件本身要换行排（比如「radio + 说明」竖排）时用它 */
+.set-pane .row-ctl-col {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+}
+
+/* ---------- 按钮 ---------- */
+
+/* 无描边 36px，跟全项目次要按钮统一。
+   底色用白 + shadow-sm 而不是灰：这些按钮在灰槽里，
+   灰底控件放灰面上分不出来（规则见 tokens.css 顶部）。 */
+.set-pane .btn {
+  height: 36px;
+  padding: 0 var(--s-5);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--c-bg-elevated);
+  box-shadow: var(--shadow-sm);
+  color: var(--c-text-primary);
+  font-family: var(--f-ui);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background .15s, box-shadow .15s, transform .1s;
+}
+.set-pane .btn:hover { background: #fff; box-shadow: var(--shadow-md); }
+.set-pane .btn:active { transform: scale(.98); }
+/* 禁用态。透明度加 not-allowed，同时把 hover 的抬阴影效果盖掉 ——
+   只设 opacity 的话鼠标移上去还是会抬起来，看着像还能点 */
+.set-pane .btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: var(--shadow-sm);
+  background: var(--c-bg-elevated);
+}
+
+/* 小一号。一行要并排放两三个按钮时用，36px 的会把行撑得很高 */
+.set-pane .btn-sm { height: 30px; padding: 0 var(--s-3); font-size: var(--t-xs); }
+
+/* 有后果的动作（停用成员、退出登录、移除节点）：hover 才变红。
+   默认就红会让这一列看起来全是警告 */
+.set-pane .btn.is-danger:hover:not(:disabled) {
+  background: var(--c-danger-subtle);
+  color: var(--c-danger);
+}
+
+/* 主按钮。只给「保存」这类确认动作用，一屏最多一个 ——
+   两个实心蓝挨着时用户不知道该点哪个 */
+.set-pane .btn-primary {
+  background: var(--c-accent);
+  color: #fff;
+  box-shadow: none;
+}
+.set-pane .btn-primary:hover { background: var(--c-accent-hover); box-shadow: none; }
+.set-pane .btn-primary:disabled { background: var(--c-accent); color: #fff; }
+
+/* ---------- 只读规格读数 ---------- */
+
+/* 数值横排。用「大数字 + 小单位」而不是「标签：值」的表格：
+   这些是给人扫一眼确认的，数字要能立刻抓住，标签是次要的。
+   flex-wrap 是必须的，窄窗口下排不开要折行而不是溢出。 */
+.set-pane .spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+}
+.set-pane .spec-i {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-xs);
+  background: var(--c-bg-elevated);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--t-xs);
+  color: var(--c-text-secondary);
+}
+.set-pane .spec-i b {
+  font-size: var(--t-base);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-primary);
+}
+/* 正面读数给蓝色。跟控台监控读数上的 .mon-ratio 同一个用色逻辑 */
+.set-pane .spec-hl { background: var(--c-accent-subtle); box-shadow: none; }
+.set-pane .spec-hl b { color: var(--c-accent); }
+
+/* 「不可用」这种读数：依赖没装、配置缺了，是要动手去修的。
+   用 warning-tint（14% 的黄）而不是 danger —— 这类多是兜底功能，
+   缺了主路径照样跑，不到「坏了」那个级别。
+   跟 spec-hl 一样去掉 shadow：染了色再加白底投影会显脏 */
+.set-pane .spec-warn { background: var(--c-warning-tint); box-shadow: none; }
+.set-pane .spec-warn b { color: var(--c-warning); }
+
+/* ---------- 服务状态点 ---------- */
+
+/* 圆点 + 文字，不用 el-tag。tag 是带底色的实心块，
+   两个 tag 竖着排在右侧会形成两个色块，比状态本身还抢眼。
+   圆点靠颜色区分状态，文字负责说清楚，都很轻。 */
+.set-pane .dot-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-secondary);
+  white-space: nowrap;
+}
+.set-pane .dot-state::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--c-text-placeholder);
+  flex: 0 0 auto;
+}
+.set-pane .dot-state.is-up { color: var(--c-success); }
+.set-pane .dot-state.is-up::before { background: var(--c-success); }
+.set-pane .dot-state.is-down { color: var(--c-danger); }
+.set-pane .dot-state.is-down::before { background: var(--c-danger); }
+/* 未知态的点会呼吸，表示「正在确认」而不是「已确认为灰」。
+   本地 keyframes 只改透明度，不用 tokens.css 里那个带 scale(1.3) 的
+   全局版 —— 8px 的点放大三成是肉眼可见的一跳，在一列静态文字里太跳。
+   【这里不能像 scoped 样式那样随便起名】这是全局 css，keyframes 名不会
+   被 Vue 重写，所以加了 set- 前缀避免跟别处的 breathe 撞名 */
+.set-pane .dot-state.is-unknown::before {
+  animation: set-breathe 1.6s ease-in-out infinite;
+}
+@keyframes set-breathe { 50% { opacity: .35; } }
+
+/* ---------- 杂项 ---------- */
+
+.set-pane .mono { font-family: var(--f-mono); }
+
+/* 路数加减。减号/数字/加号一行，数字给固定宽度 ——
+   不固定的话 1 变成 12 会把两个按钮推开，看着像界面跳了一下 */
+.set-pane .num-set { display: flex; align-items: center; gap: var(--s-2); }
+.set-pane .num-set .btn { min-width: 30px; padding: 0; }
+.set-pane .num-val {
+  min-width: 28px;
+  text-align: center;
+  /* 【别写 --t-md】那个 token 不存在（tokens.css 里是 xs/sm/base/lg/xl），
+     旧代码这儿写的 --t-md 解析不出来，字号一直是继承来的默认值。
+     base（15px）是这里要的效果：比说明文字大一档，突出这个数 */
+  font-size: var(--t-base);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-primary);
+}
+
+/* 左右两格的分段选择器（radio 语义）。
+   用 button 而不是 <input type=radio>：项目里现有交互全是
+   「按钮 + .on 类」这个路子（.nav-i.on、.tab.on），混一个原生 radio
+   进来样式对不齐，而且原生 radio 的圆点在灰槽上几乎看不见。
+
+   外层给白底 + shadow-sm 当托盘，选中那格用反色 —— 跟 .nav-i.on
+   一个逻辑。只靠字重区分的话两格挨着扫一眼看不出哪个是亮的。 */
+.set-pane .seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--r-sm);
+  background: var(--c-bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+.set-pane .seg-i {
+  min-width: 72px;
+  height: 30px;
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: calc(var(--r-sm) - 1px);
+  background: transparent;
+  color: var(--c-text-secondary);
+  font-family: var(--f-ui);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.set-pane .seg-i:hover:not(.on):not(:disabled) { color: var(--c-text-primary); }
+.set-pane .seg-i.on {
+  background: var(--c-text-primary);
+  color: var(--c-bg-canvas);
+}
+.set-pane .seg-i:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 按键标记。r-xs（6px）：它是全项目最小的一类元素，
+   给 10px 会圆得快成胶囊，反而不像键帽了 */
+.set-pane kbd {
+  display: inline-block;
+  padding: var(--s-0) var(--s-2);
+  border: 0;
+  border-radius: var(--r-xs);
+  /* 白底 + 微阴影：它在灰槽里，灰底键帽会跟槽糊在一起 */
+  background: var(--c-bg-elevated);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  color: var(--c-text-primary);
+}
+
+/* ---------- 分页条 ---------- */
+
+/* 首页/上一页/N-M/下一页/末页。手搓而不是 el-pagination：
+   项目里一个 el-pagination 都没有，为一处引一套样式不划算。
+   形态跟命中列表（components/kw/HitsPane.vue）的分页条一致。 */
+.set-pane .pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-5);
+  border-top: 1px solid var(--c-bg-canvas);
+}
+.set-pane .pager-n {
+  min-width: 72px;
+  text-align: center;
+  font-size: var(--t-xs);
+  color: var(--c-text-tertiary);
+  font-family: var(--f-mono);
+}

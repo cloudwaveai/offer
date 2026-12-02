@@ -1,0 +1,11 @@
+# 本地进程内 OCR 依赖(OCR_SERVICE_URL 为空、想在本机直接跑 OCR 时装这份)。
+# docker 部署不用这份:后端把 OCR 委托给独立 ocr 容器(见 ocr_service/requirements.txt)。
+# 版本为 Windows + Python 3.13 实测可装可跑的组合。
+#
+# 安装(务必用国内镜像):
+#   pip install -r requirements-ocr.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+pymupdf==1.25.1
+numpy==2.2.6
+# 唯一引擎:PaddleOCR 3.x(中文强,首次下模型;CPU 上须 enable_mkldnn=False 见 ocr_local.py)
+paddlepaddle==3.3.1
+paddleocr==3.7.0

@@ -1,0 +1,7 @@
+# 采集器依赖(极简)。装了 Python 3.11+ 后:pip install -r requirements.txt
+# 采集用裸 websocket 连 Chrome,不需要 playwright;不碰数据库,不需要 fastapi/sqlalchemy。
+httpx==0.28.1           # 推送数据到云端 + CDP 探活
+websockets==16.0        # 裸 websocket 连 Chrome DevTools 协议(被动拦截 geeks.json)
+# 企业线本地还原 __BOSSCOMPANY__ 打包数据(自带 V8 的沙箱,浏览器侧零 Runtime)。
+# 注意:需 Python 3.13 打包(3.14 暂无预编译 wheel)。见 bosscompany_eval.py。
+py_mini_racer==0.6.0

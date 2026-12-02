@@ -1,0 +1,55 @@
+/* List layout from luyin components/set/ModelsPane.vue, scoped to settings. */
+.settings-list .utop {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 var(--s-5) var(--s-3);
+}
+.settings-list .utop-spring { flex: 1 1 auto; }
+.settings-list .utop-lb { flex: 0 0 auto; font-size: var(--t-xs); color: var(--c-text-tertiary); }
+.settings-list .msel { width: 88px; }
+.settings-list .msel .el-select__wrapper { min-height: 30px; font-size: var(--t-xs); }
+.settings-list .mrow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  border-top: 1px solid var(--c-border-subtle);
+}
+.settings-list .mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.settings-list .mname {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-primary);
+  overflow-wrap: anywhere;
+}
+.settings-list .mrow.off { opacity: .55; }
+.settings-list .mctl .el-button + .el-button { margin-left: 0; }
+.settings-list .pager .el-button + .el-button { margin-left: 0; }
+.settings-list .mmeta { font-size: var(--t-2xs); line-height: 1.6; color: var(--c-text-tertiary); overflow-wrap: anywhere; }
+.settings-list .mnote { font-size: var(--t-2xs); color: var(--c-text-tertiary); }
+.settings-list .mctl { flex: 0 0 auto; display: flex; align-items: center; gap: var(--s-2); }
+.settings-list .list-empty { padding: var(--s-3) var(--s-5); margin: 0; font-size: var(--t-sm); color: var(--c-text-secondary); }
+.settings-editor .el-form-item { margin-bottom: var(--s-4); }
+.settings-editor .el-form-item__label {
+  height: auto;
+  margin-bottom: 5px;
+  line-height: 1.5;
+  font-size: var(--t-xs);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-secondary);
+}
+.settings-editor .el-form-item__content { min-width: 0; }
+.settings-editor .el-select { width: 100%; }
+.settings-footer { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-2); }
+.settings-footer .el-button + .el-button { margin-left: 0; }
+.settings-error { color: var(--c-danger); font-size: var(--t-sm); margin: var(--s-2) 0; }
+@media (max-width: 600px) {
+  .settings-list .mrow { flex-wrap: wrap; }
+  .settings-list .mid { flex-basis: 100%; }
+  .settings-list .mctl { flex-wrap: wrap; }
+}

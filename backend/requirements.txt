@@ -1,0 +1,18 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy==2.0.36
+pymysql==1.1.1
+cryptography==44.0.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+httpx==0.28.1
+python-multipart==0.0.20
+# 简历文本层提取(轻,纯 python)。图像 OCR 由独立 ocr_service 负责,不在主后端装重依赖
+pdfplumber==0.11.4
+# 密码哈希:Argon2id(抗 GPU 暴破,业界密码存储金标准)
+argon2-cffi==25.1.0
+# Excel 模板生成 + 批量导入人员解析(纯 python,轻量)
+openpyxl==3.1.5
+# 企业监控自动采集定时器:进程内调度,cron/间隔触发,轻量无外部依赖
+apscheduler==3.10.4

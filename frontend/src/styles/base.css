@@ -1,0 +1,56 @@
+/* 基础重置和全局规则。 */
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  /* 整个应用不滚动，滚动条只出现在具体的列表容器里。
+     根级滚动会让原生 WebContentsView 的位置算错。 */
+  overflow: hidden;
+}
+
+body {
+  font: var(--t-base)/1.5 var(--f-ui);
+  background: var(--c-bg-canvas);
+  color: var(--c-text-primary);
+  /* 控制面板不需要选中文本，避免拖拽时误选一片。
+     输入框和需要复制的内容单独放开。 */
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, .mono, .selectable { user-select: text; }
+
+/* 滚动条。【全局一份，别在各个容器上各写一遍】这个应用里有十几处内滚容器
+   （列表、日志、设置页…），系统默认那个是白底宽条：在灰槽上是一道白杠，
+   还压着右边卡片的圆角。原来只有三处单独改了样式，剩下十几处是默认样子，
+   同一个界面上两种滚动条。
+
+   thumb 的 border 用背景色而不是 transparent：透明的话 thumb 顶着
+   容器两边，看着是一根贴边的棍子；留 3px 同色边才读成「在槽里滑」。
+   background-clip: content-box 是这个做法必需的 —— 不写 border 那圈
+   会被 thumb 的背景色填掉，等于没留。
+
+   这条只管 webkit（Electron 就是 Chromium），不用写 scrollbar-width。 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--c-border);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: var(--r-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--c-border-strong); background-clip: content-box; }
+/* 两个方向的滚动条交汇的那个小方块。默认是浅灰实块，在深色槽上很显眼 */
+::-webkit-scrollbar-corner { background: transparent; }
+
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+
+button { font-family: inherit; }
+
+.mono {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
+}

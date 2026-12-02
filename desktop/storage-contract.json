@@ -1,0 +1,18 @@
+{
+  "app_id": "local.offer.desktop",
+  "data_directory": "OfferDesktop",
+  "browser_directory": ["browser", "electron"],
+  "settings_file": "settings.json",
+  "databases": ["offer.sqlite3", "media.sqlite3"],
+  "partitions": {
+    "manage": "persist:manage",
+    "recruit": "persist:recruit",
+    "company": "persist:company",
+    "douyin": "persist:douyin",
+    "weibo": "persist:weibo",
+    "toutiao": "persist:toutiao",
+    "baidu": "persist:baidu"
+  },
+  "required_secrets": ["secret_key", "ingest_key", "field_enc_key", "admin_password"],
+  "format_version": 1
+}

@@ -1,0 +1,13 @@
+# 独立 OCR 服务依赖(CPU)。文本层(pdfplumber)+ PaddleOCR 双跑合并 + PDF 渲染。
+# 本地跑用 python 3.12,以下版本在 3.12 均有 wheel。
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20   # 接收 multipart PDF
+pymupdf==1.25.1            # PDF → 图渲染
+pdfplumber==0.11.4         # 文本层提取(电子版嵌入文字,与后端同版本)
+pillow==11.0.0
+numpy==2.2.6
+# 唯一引擎:PaddleOCR 3.x(中文强;CPU 上 enable_mkldnn=False,见 server.py)
+# 依赖系统库 libgomp1(见 Dockerfile),否则 libpaddle.so 加载报 libgomp.so.1 缺失
+paddlepaddle==3.3.1
+paddleocr==3.7.0

@@ -1,0 +1,53 @@
+{
+  "name": "offer-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BOSS 与多平台内容采集桌面软件",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "install-runtime": "install-electron",
+    "prestart": "install-electron && node sync-ui.cjs",
+    "start": "electron .",
+    "test": "node --test electron/tests/*.test.cjs",
+    "package": "node package.cjs"
+  },
+  "devDependencies": {
+    "7zip-bin": "5.2.0",
+    "electron": "44.7.0",
+    "electron-builder": "26.15.3",
+    "linkedom": "^0.18.12"
+  },
+  "build": {
+    "appId": "local.offer.desktop",
+    "productName": "采集工作台",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist/electron",
+      "buildResources": "electron/resources"
+    },
+    "files": [
+      "electron/*.cjs",
+      "electron/*.css",
+      "electron/shell.html",
+      "electron/collection-lock.html",
+      "platforms.json",
+      "storage-contract.json",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/worker/offer-service.exe",
+        "to": "service/offer-service.exe"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false,
+      "artifactName": "offer-desktop-electron.exe"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}

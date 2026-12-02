@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: var(--t-sm)/1.4 var(--f-ui); color: var(--c-text-primary); background: var(--c-bg-panel); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+svg { display: block; }
+.titlebar { height: 32px; display: flex; align-items: stretch; user-select: none; -webkit-app-region: drag; }
+#status { flex: 1; align-self: center; padding: 0 12px; min-width: 0; color: var(--c-text-secondary); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window-controls { display: flex; height: 100%; -webkit-app-region: no-drag; }
+.window-controls button { display: grid; place-items: center; width: 46px; border: 0; padding: 0; border-radius: 0; background: transparent; }
+.window-controls button:hover { background: var(--c-bg-inset); }
+.window-controls .close:hover { background: #c42b1c; color: #fff; }
+.glyph-restore { display: none; }
+#maximize.is-restore .glyph-max { display: none; }
+#maximize.is-restore .glyph-restore { display: block; }
+.glyph-restore .front { fill: var(--c-bg-panel); }
+.window-controls button:hover .glyph-restore .front { fill: var(--c-bg-inset); }

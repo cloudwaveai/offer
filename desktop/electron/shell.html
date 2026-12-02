@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'">
+  <title>采集工作台</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body>
+  <header id="chrome">
+    <div class="titlebar">
+      <span id="status" role="status">正在启动本地服务…</span>
+      <div class="window-controls">
+        <button data-window="minimize" title="最小化" aria-label="最小化"><svg width="10" height="10" viewBox="0 0 10 10"><rect x="0" y="4.5" width="10" height="1"/></svg></button>
+        <button data-window="maximize" id="maximize" title="最大化" aria-label="最大化">
+          <svg class="glyph-max" width="10" height="10" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg>
+          <svg class="glyph-restore" width="10" height="10" viewBox="0 0 10 10"><rect x="2.5" y=".5" width="7" height="7" fill="none" stroke="currentColor"/><rect class="front" x=".5" y="2.5" width="7" height="7" stroke="currentColor"/></svg>
+        </button>
+        <button data-window="close" class="close" title="关闭" aria-label="关闭"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1 9 9M9 1 1 9" stroke="currentColor" stroke-width="1.1"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <script src="shell.cjs"></script>
+</body>
+</html>

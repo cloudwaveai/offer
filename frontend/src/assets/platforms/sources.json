@@ -1,0 +1,57 @@
+[
+  {
+    "key": "boss",
+    "label": "BOSS直聘",
+    "page": "https://www.zhipin.com/",
+    "source": "https://static.zhipin.com/favicon.ico",
+    "size": [
+      16,
+      16
+    ],
+    "retrieved": "2026-11-25"
+  },
+  {
+    "key": "douyin",
+    "label": "抖音",
+    "page": "https://www.douyin.com/",
+    "source": "https://lf1-cdn-tos.bytegoofy.com/goofy/ies/douyin_web/public/favicon.ico",
+    "size": [
+      32,
+      32
+    ],
+    "retrieved": "2026-11-25"
+  },
+  {
+    "key": "weibo",
+    "label": "微博",
+    "page": "https://weibo.com/",
+    "source": "https://open.weibo.com/favicon.ico",
+    "size": [
+      32,
+      32
+    ],
+    "retrieved": "2026-11-25"
+  },
+  {
+    "key": "toutiao",
+    "label": "今日头条",
+    "page": "https://www.toutiao.com/",
+    "source": "https://www.toutiao.com/favicon.ico",
+    "size": [
+      256,
+      256
+    ],
+    "retrieved": "2026-11-25"
+  },
+  {
+    "key": "baidu",
+    "label": "百度搜索",
+    "page": "https://www.baidu.com/",
+    "source": "https://www.baidu.com/favicon.ico",
+    "size": [
+      64,
+      64
+    ],
+    "retrieved": "2026-11-25"
+  }
+]

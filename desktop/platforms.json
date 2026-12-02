@@ -1,0 +1,8 @@
+{
+  "recruit": {"label":"BOSS招聘","home":"https://www.zhipin.com/web/chat/search","hosts":["zhipin.com"],"kind":"boss","engine":"electron-native"},
+  "company": {"label":"BOSS求职","home":"https://www.zhipin.com/","hosts":["zhipin.com"],"kind":"boss","engine":"electron-native"},
+  "douyin": {"label":"抖音","home":"https://www.douyin.com/","hosts":["douyin.com"],"kind":"content","engine":"electron-native"},
+  "weibo": {"label":"微博","home":"https://m.weibo.cn/","hosts":["weibo.cn","weibo.com"],"kind":"content","engine":"electron-native"},
+  "toutiao": {"label":"今日头条","home":"https://www.toutiao.com/","hosts":["toutiao.com","toutiaocdn.com"],"kind":"content","engine":"electron-native"},
+  "baidu": {"label":"百度搜索","home":"https://www.baidu.com/","hosts":["baidu.com"],"kind":"content","engine":"electron-native"}
+}

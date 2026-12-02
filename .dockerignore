@@ -1,0 +1,49 @@
+# 构建上下文 = 仓库根,排除无关/大/敏感文件
+.git
+.gitignore
+.claude
+*.md
+!README.md
+# 采集节点 exe 包里的说明要随包进镜像(下载接口打给用户)
+!collector/dist_pack/使用说明.md
+
+# 采集节点打包中间产物:只有 dist_pack 是成品(进镜像),build/dist 是垃圾不进
+collector/build
+collector/dist
+# 采集端浏览器用户数据目录:运行中 Chrome 会锁 LOCK 文件,docker 读不了会报错;本就不该进镜像
+collector/browser_data
+collector/company_browser_data
+# 节点本地状态(自动分配的 node_id / caps):每台机各自生成,绝不进镜像/分发包
+collector/node_state.json
+
+# python 缓存与虚拟环境
+**/__pycache__
+**/*.pyc
+**/.venv
+**/venv
+
+# 前端依赖与产物(前端镜像在自己上下文里 npm ci 构建)
+frontend/node_modules
+frontend/dist
+
+# 后端本地运行时产物:浏览器数据、上传简历、调试脚本产物,不进镜像
+backend/browser_data
+backend/uploads
+backend/*.json
+# 企业监控种子:必须进镜像,上云后 init_db.py --seed 要读它灌关注清单
+!backend/seed_company_watch.json
+backend/*.jsonl
+backend/dump_*.py
+backend/probe*.py
+backend/try_*.py
+backend/*_dom_*.json
+backend/more_*.json
+
+# 镜像导出包
+*.tar
+*.tar.gz
+
+# .env 通过 env_file 注入,不打进镜像;放行示例
+**/.env
+**/.env.*
+!**/.env.example

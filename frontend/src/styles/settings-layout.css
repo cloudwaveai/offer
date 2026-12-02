@@ -1,0 +1,54 @@
+/* Layout copied from luyin SettingsView.vue; keep its dimensions and tab styles. */
+.set {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--c-bg-canvas);
+}
+.set-inner {
+  max-width: 1080px;
+  padding: var(--gutter) var(--gutter) var(--s-8);
+}
+.set-head { padding: 0 var(--s-5) var(--s-4); }
+.set-head-text { min-width: 0; }
+.set-label {
+  margin: 0;
+  font-size: var(--t-xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-text-tertiary);
+}
+.set-nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: var(--s-2);
+  margin: 0 calc(var(--gutter) * -1) var(--s-4);
+  padding: var(--s-2) calc(var(--gutter) + var(--s-5));
+  background: var(--c-bg-canvas);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.set-nav::-webkit-scrollbar { display: none; }
+.nav-i {
+  flex: 0 0 auto;
+  padding: var(--s-1) var(--s-3);
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--c-bg-panel);
+  color: var(--c-text-secondary);
+  font-size: var(--t-xs);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.nav-i:hover {
+  background: var(--c-bg-elevated);
+  color: var(--c-text-primary);
+}
+.nav-i.on,
+.nav-i.on:hover {
+  background: var(--c-text-primary);
+  color: var(--c-bg-canvas);
+}

@@ -1,0 +1,26 @@
+# 采集器配置 —— 复制本文件为 config.toml,只改 [server] 两项即可。
+# 节点 id 自动分配、能力(招聘/企业/OCR)在 exe 菜单里选,都不用在这填。
+
+[server]
+# 云端后端地址(采集数据推到这里)。换成你云端实际域名/地址,带 http(s)://
+# 例:https://你的域名   或   http://云端IP:8010
+remote_api_url = "https://改成你的云端地址"
+# 推送密钥:必须和云端 .env 里的 INGEST_KEY 完全一致,否则云端拒收
+ingest_key = "改成和云端一致的密钥"
+
+[chrome]
+# 本机 Chrome 可执行文件路径(找不到会自动在常见路径里找)
+chrome_path = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+# 招聘线 CDP 调试端口:start_browser.py 用它起 Chrome,采集连它复用登录态
+cdp_port = 9222
+# 企业监控线端口(独立浏览器配置目录，与招聘线端口不能相同)
+company_cdp_port = 9223
+# 招聘线登录态目录(BOSS cookie)。换号建议换新目录,避免旧号 cookie 串号。
+user_data_dir = "./browser_data"
+# 企业线登录态目录，与招聘线目录不能相同。
+company_user_data_dir = "./company_browser_data"
+
+# —— 下面这些不用填,采集节点自己管 ——
+# 节点 id : 首次运行自动分配一个,落盘 node_state.json 复用,云端据此认这台机。
+# 能力caps: 招聘/企业/OCR,在 exe 菜单选 6 切换,决定这台机领哪类任务。
+# OCR 地址: 领到识别任务时调本机 OCR 服务,端口写死 8085(见 ocr_service)。

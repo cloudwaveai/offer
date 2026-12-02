@@ -1,0 +1,351 @@
+{
+  "groups": [
+    {
+      "group": "学历要求",
+      "found": true,
+      "rowClass": "degree-ui",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "SPAN",
+          "className": "degree-item active"
+        },
+        {
+          "text": "本科及以上",
+          "tag": "SPAN",
+          "className": "degree-item"
+        },
+        {
+          "text": "硕士及以上",
+          "tag": "SPAN",
+          "className": "degree-item"
+        },
+        {
+          "text": "博士",
+          "tag": "SPAN",
+          "className": "degree-item"
+        },
+        {
+          "text": "自定义",
+          "tag": "SPAN",
+          "className": "degree-select-custom-label"
+        }
+      ]
+    },
+    {
+      "group": "院校要求",
+      "found": true,
+      "rowClass": "school-ui",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "SPAN",
+          "className": "degree-item active"
+        },
+        {
+          "text": "统招本科",
+          "tag": "SPAN",
+          "className": "checkbox-text"
+        },
+        {
+          "text": "双一流院校",
+          "tag": "SPAN",
+          "className": "checkbox-text"
+        },
+        {
+          "text": "211院校",
+          "tag": "SPAN",
+          "className": "checkbox-text"
+        },
+        {
+          "text": "985院校",
+          "tag": "SPAN",
+          "className": "checkbox-text"
+        },
+        {
+          "text": "留学生",
+          "tag": "SPAN",
+          "className": "checkbox-text"
+        },
+        {
+          "text": "QS 100",
+          "tag": "SPAN",
+          "className": "checkbox-text"
+        },
+        {
+          "text": "QS 500",
+          "tag": "SPAN",
+          "className": "checkbox-text"
+        }
+      ]
+    },
+    {
+      "group": "经验要求",
+      "found": true,
+      "rowClass": "exp-list-ui exp-list-ui-1013gray",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "SPAN",
+          "className": "exp-item active"
+        },
+        {
+          "text": "在校/应届",
+          "tag": "SPAN",
+          "className": "exp-item"
+        },
+        {
+          "text": "25年毕业",
+          "tag": "SPAN",
+          "className": "exp-item"
+        },
+        {
+          "text": "26年毕业",
+          "tag": "SPAN",
+          "className": "exp-item"
+        },
+        {
+          "text": "26年后毕业",
+          "tag": "SPAN",
+          "className": "exp-item"
+        },
+        {
+          "text": "1-3年",
+          "tag": "SPAN",
+          "className": "exp-item"
+        },
+        {
+          "text": "3-5年",
+          "tag": "SPAN",
+          "className": "exp-item"
+        },
+        {
+          "text": "5-10年",
+          "tag": "SPAN",
+          "className": "exp-item"
+        },
+        {
+          "text": "自定义",
+          "tag": "SPAN",
+          "className": "custom"
+        }
+      ]
+    },
+    {
+      "group": "年龄要求",
+      "found": true,
+      "rowClass": "age-select",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "SPAN",
+          "className": "age-item active"
+        },
+        {
+          "text": "20-25",
+          "tag": "SPAN",
+          "className": "age-item"
+        },
+        {
+          "text": "25-30",
+          "tag": "SPAN",
+          "className": "age-item"
+        },
+        {
+          "text": "30-35",
+          "tag": "SPAN",
+          "className": "age-item"
+        },
+        {
+          "text": "35-40",
+          "tag": "SPAN",
+          "className": "age-item"
+        },
+        {
+          "text": "40-50",
+          "tag": "SPAN",
+          "className": "age-item"
+        },
+        {
+          "text": "50以上",
+          "tag": "SPAN",
+          "className": "age-item"
+        },
+        {
+          "text": "自定义",
+          "tag": "SPAN",
+          "className": "custom"
+        },
+        {
+          "text": "-",
+          "tag": "SPAN",
+          "className": "connect"
+        }
+      ]
+    },
+    {
+      "group": "性别要求",
+      "found": true,
+      "rowClass": "gender-select-ui",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "DIV",
+          "className": "gender-item active"
+        },
+        {
+          "text": "男",
+          "tag": "DIV",
+          "className": "gender-item"
+        },
+        {
+          "text": "女",
+          "tag": "DIV",
+          "className": "gender-item"
+        }
+      ]
+    },
+    {
+      "group": "薪资区间",
+      "found": true,
+      "rowClass": "salary-container",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "SPAN",
+          "className": "label-text"
+        }
+      ]
+    },
+    {
+      "group": "活跃度",
+      "found": true,
+      "rowClass": "active-select-ui",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "DIV",
+          "className": "active-item active"
+        },
+        {
+          "text": "刚刚活跃",
+          "tag": "DIV",
+          "className": "active-item"
+        },
+        {
+          "text": "今日活跃",
+          "tag": "DIV",
+          "className": "active-item"
+        },
+        {
+          "text": "3日内活跃",
+          "tag": "DIV",
+          "className": "active-item"
+        },
+        {
+          "text": "近一周活跃",
+          "tag": "DIV",
+          "className": "active-item"
+        },
+        {
+          "text": "近一个月活跃",
+          "tag": "DIV",
+          "className": "active-item"
+        }
+      ]
+    },
+    {
+      "group": "跳槽频率",
+      "found": true,
+      "rowClass": "work-year-select-ui",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "DIV",
+          "className": "work-year-item active"
+        },
+        {
+          "text": "5年少于3份",
+          "tag": "DIV",
+          "className": "work-year-item"
+        },
+        {
+          "text": "时间≥1年",
+          "tag": "DIV",
+          "className": "work-year-item"
+        }
+      ]
+    },
+    {
+      "group": "求职状态",
+      "found": true,
+      "rowClass": "apply-status-select-ui",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "DIV",
+          "className": "apply-status-item active"
+        },
+        {
+          "text": "离职-随时到岗",
+          "tag": "DIV",
+          "className": "apply-status-item"
+        },
+        {
+          "text": "在职-暂不考虑",
+          "tag": "DIV",
+          "className": "apply-status-item"
+        },
+        {
+          "text": "在职-考虑机会",
+          "tag": "DIV",
+          "className": "apply-status-item"
+        },
+        {
+          "text": "在职-月内到岗",
+          "tag": "DIV",
+          "className": "apply-status-item"
+        }
+      ]
+    },
+    {
+      "group": "职位要求",
+      "found": true,
+      "rowClass": "job-require-select-ui",
+      "options": [
+        {
+          "text": "不限",
+          "tag": "DIV",
+          "className": "job-require-item active"
+        },
+        {
+          "text": "仅从事过此职位",
+          "tag": "DIV",
+          "className": "job-require-item"
+        },
+        {
+          "text": "最近从事此职位",
+          "tag": "DIV",
+          "className": "job-require-item"
+        },
+        {
+          "text": "牛人期望此职位",
+          "tag": "DIV",
+          "className": "job-require-item"
+        }
+      ]
+    },
+    {
+      "group": "专业要求",
+      "found": true,
+      "rowClass": "major-select-ui",
+      "options": [
+        {
+          "text": "选择专业",
+          "tag": "SPAN",
+          "className": ""
+        }
+      ]
+    }
+  ]
+}

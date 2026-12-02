@@ -1,0 +1,3 @@
+-r ../backend/requirements.txt
+-r ../collector/requirements.txt
+pyinstaller==6.21.0

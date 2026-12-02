@@ -1,0 +1,63 @@
+/* 数据页面共享布局；控件外观由 Element Plus 主题变量统一维护。 */
+:root {
+  --ink: var(--c-text-primary);
+  --muted: var(--c-text-secondary);
+  --line: var(--c-border-subtle);
+  --bg: var(--c-bg-canvas);
+  --accent: var(--c-accent);
+  --accent-soft: var(--c-accent-subtle);
+}
+.content-inner { min-width: 0; padding: var(--gutter); }
+.content-inner .content-inner { padding: 0; }
+.body > .page { min-width: 0; padding: var(--gutter); }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+.page-heading .page-title { margin: 0; }
+.page-heading-main { display: flex; align-items: baseline; gap: 12px; }
+.page-heading-count { font-size: 13px; color: var(--c-text-secondary); font-variant-numeric: tabular-nums; }
+.page-heading-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.empty-state { min-height: 112px; display: flex; align-items: center; justify-content: center; padding: 24px; color: var(--c-text-secondary); font-size: 14px; text-align: center; }
+.body .el-table, .body .el-table-v2 { user-select: text; }
+.body .selectable, .body pre, .body .detail-value { user-select: text; }
+/* luyin TextsView search and MembersPane select styles, adapted to EP form wrappers.
+   The reference uses gray controls on white surfaces and white controls in gray groups. */
+.body .el-input__wrapper, .body .el-select__wrapper, .body .el-textarea__inner {
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--c-bg-inset);
+  box-shadow: none;
+  font-family: var(--f-ui);
+  font-size: var(--t-sm);
+  transition: background var(--dur-base), box-shadow var(--dur-base);
+}
+.body .el-input__wrapper, .body .el-select__wrapper { min-height: var(--h-ctl-md); }
+.body .el-input:not(.is-disabled) .el-input__wrapper:hover,
+.body .el-select__wrapper:not(.is-disabled):hover,
+.body .el-textarea:not(.is-disabled) .el-textarea__inner:hover { background: var(--c-bg-inset-hover); box-shadow: none; }
+.body :is(.set-pane, .card:not(.table-card), .batch-bar, .table-wrap) :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
+  background: var(--c-bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+.body :is(.set-pane, .card:not(.table-card), .batch-bar, .table-wrap) :is(.el-input:not(.is-disabled) .el-input__wrapper:hover, .el-select__wrapper:not(.is-disabled):hover, .el-textarea:not(.is-disabled) .el-textarea__inner:hover) {
+  background: var(--c-bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+.body .el-button.is-circle { width: var(--h-ctl-lg); padding: 0; border-radius: var(--r-full); }
+/* luyin KeywordsView tab geometry, retaining the existing EP tab navigation. */
+.body .el-tabs__nav-wrap::after, .body .el-tabs__active-bar { display: none; }
+.body .el-tabs__nav { display: flex; gap: var(--s-1); }
+.body .el-tabs__item, .body .el-tabs__item.is-top:nth-child(2), .body .el-tabs__item.is-top:last-child {
+  height: var(--h-ctl-md);
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  color: var(--c-text-secondary);
+  font-size: var(--t-sm);
+  font-weight: var(--fw-medium);
+}
+.body .el-tabs__item:hover { background: var(--c-bg-inset); }
+.body .el-tabs__item.is-active { background: var(--c-bg-inset); color: var(--c-text-primary); font-weight: var(--fw-semibold); }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
+@media (max-width: 720px) {
+  :root { --w-rail: 160px; }
+  .set-pane .row { flex-direction: column; gap: var(--s-3); }
+  .set-pane .row-ctl { width: 100%; justify-content: flex-start; }
+}

@@ -1,0 +1,59 @@
+# 服务器部署用(本地开发不需要,照常 uvicorn + npm run dev)。
+# 两服务:backend(FastAPI,含文本层提取)、web(nginx 静态+反代)。
+# 图像 OCR 已拆走,改由本地 OCR 节点处理(见文件末尾注释)。
+# MySQL 用宿主机的(host.docker.internal),不进 compose。
+services:
+  backend:
+    image: offer-backend:latest
+    container_name: offer-backend
+    restart: unless-stopped
+    env_file:
+      # 部署用 .env 放项目根目录(不用 backend/.env);本地开发仍可用 backend/.env 跑 uvicorn
+      - ./.env
+    environment:
+      # 连宿主机 MySQL(.env 里 DB_HOST 留空即用此值)
+      DB_HOST: host.docker.internal
+      DB_PORT: "3306"
+      # 图像 OCR 已拆走(本地 OCR 节点处理),后端只做文本层提取,不再需要 OCR_SERVICE_URL。
+      # 简历目录固定容器内路径(挂卷持久化)
+      RESUME_UPLOAD_DIR: /app/backend/uploads/resume
+      # 暂存区(未绑定简历)也要固定路径并挂卷,否则重建容器暂存 PDF 丢失、绑定报"暂存文件缺失"
+      RESUME_INBOX_DIR: /app/backend/uploads/inbox
+    ports:
+      # 只绑本机回环:由宿主机 nginx 反代,不直接暴露公网。
+      # 同机已有 news-api 占 8000,offer 后端错开到 8010。
+      - "127.0.0.1:8010:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # 简历 PDF 持久化:换镜像/重建容器不丢已上传简历
+      - resume-data:/app/backend/uploads/resume
+      # 暂存区同样持久化:未绑定的简历 PDF 不能随容器重建丢失
+      - resume-inbox:/app/backend/uploads/inbox
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  web:
+    image: offer-web:latest
+    container_name: offer-web
+    restart: unless-stopped
+    ports:
+      # 只绑本机回环:宿主机 nginx 做 TLS 终结后反代到这里。
+      # 同机已有 news-web 占 8080,offer 前端错开到 8090。
+      - "127.0.0.1:8090:80"
+    depends_on:
+      - backend
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+# 注:图像 OCR 服务(offer-ocr)已从云端拆除——PaddleOCR 太吃内存,4G 云机反复 OOM。
+# 改由本地高配 OCR 节点轮询领任务识别后回传(架构同采集节点)。云端只做文本层提取。
+volumes:
+  resume-data:
+  resume-inbox:

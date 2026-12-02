@@ -1,0 +1,55 @@
+# ===== 敏感文件(密钥/登录态)绝不入库 =====
+.env
+.env.cloud
+.env.local
+collector/config.local.toml
+collector/config.toml
+# 浏览器用户目录:含 BOSS 登录 cookie / 会话,泄露即掉号
+backend/browser_data/
+collector/company_browser_data/
+collector/browser_data/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ===== 前端 =====
+node_modules/
+frontend/dist/
+
+# ===== 采集节点打包产物 =====
+collector/build/
+collector/dist/
+collector/dist_pack/
+collector/_probe_archive/
+collector/logs/
+desktop/build/
+desktop/dist/
+build/
+
+# ===== 运行时数据 / 上传 =====
+backend/uploads/
+*.db
+*.sqlite3
+
+# ===== Docker 镜像导出(大文件,几百 MB) =====
+*.tar
+
+# ===== 编辑器 / 系统 =====
+.DS_Store
+Thumbs.db
+*.log
+
+# 本地运行凭据（保留文件，只禁止提交）
+.env.*
+!.env.example
+local-session.json
+oa-session.json
+runtime.json
+ai-settings.json
+ai-access.json
+ai-cli.json
